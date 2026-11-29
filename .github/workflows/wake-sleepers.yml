@@ -55,6 +55,9 @@ jobs:
           KEEP_ALIVE_ONLY_ASLEEP: "1"
           # Die Adressen stehen im Suchindex der Website, der jede Demo-Adresse enthält (tools/build_search_index.py; check_consistency.py prüft das)
           KEEP_ALIVE_URLS_FROM: https://sebastianhanisch.net/suche-index.json
+          # Apps, die bewusst nicht auf der Website stehen (tools/portfolio_audit.py, KNOWN_UNPUBLISHED; tests/test_workflows.py vergleicht).
+          # truss-shape-demo und truss-topology-demo fehlen hier absichtlich (Test des Nutzers seit 2026-11-29)
+          KEEP_ALIVE_EXTRA_URLS: "https://sebastianhanisch-arc-routing-demo.streamlit.app/,https://sebastianhanisch-truss-sizing-demo.streamlit.app/"
           # Je Durchgang nach 40 Minuten keine neuen Demos mehr beginnen (bei 350 schlafenden Demos reichen ~30 Minuten); der naechste Durchgang macht weiter
           KEEP_ALIVE_BUDGET_MIN: "40"
           # Besuche im ersten Durchgang gleichzeitig (Standard 4): ein Kaltstart besteht fast nur aus Warten auf die Cloud. Lokal gemessen

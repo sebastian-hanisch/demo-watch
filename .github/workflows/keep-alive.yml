@@ -51,6 +51,9 @@ jobs:
           # Die Adressen stehen im Suchindex der Website, der jede Demo-Adresse enthält (tools/build_search_index.py; check_consistency.py prüft das).
           # Eine eigene Seite als Quelle dazuzunehmen ist nicht nötig; 2026-11-10 schliefen sechs Grundlagendemos, weil sie weder dort noch auf demos.html standen
           KEEP_ALIVE_URLS_FROM: https://sebastianhanisch.net/suche-index.json
+          # Apps, die bewusst nicht auf der Website stehen (tools/portfolio_audit.py, KNOWN_UNPUBLISHED; tests/test_workflows.py vergleicht).
+          # truss-shape-demo und truss-topology-demo fehlen hier absichtlich (Test des Nutzers seit 2026-11-29)
+          KEEP_ALIVE_EXTRA_URLS: "https://sebastianhanisch-arc-routing-demo.streamlit.app/,https://sebastianhanisch-truss-sizing-demo.streamlit.app/"
           # Nach 240 Minuten keine neuen Demos mehr beginnen: der Lauf endet dann mit Protokoll und Issue, statt nach 300 Minuten vom Job-Limit abgebrochen zu werden
           KEEP_ALIVE_BUDGET_MIN: "240"
         run: node .github/scripts/keep-alive.mjs 2>&1 | tee keep-alive.log
