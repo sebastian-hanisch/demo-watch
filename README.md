@@ -12,6 +12,6 @@ GitHub-Actions-Minuten dort kostenlos sind; es enthält keinen eigenen Code. All
 
 Apps, die bewusst nicht auf der Website stehen, fehlen im Suchindex. Was davon geweckt werden soll, nennen beide Weck-Workflows in `KEEP_ALIVE_EXTRA_URLS`.
 
-Streamlit zählt jeden Browser ohne Cookies als neuen Betrachter. Beide Weck-Workflows speichern deshalb je App die Cookies und den localStorage (`KEEP_ALIVE_STATE_DIR`) und teilen sie über den Actions-Cache (`viewer-state-…`); `merge-viewer-state.mjs` führt gleichzeitig laufende Workflows zusammen. So soll der Weck-Lauf je App als derselbe Betrachter erscheinen. Wird der Cache gelöscht (GitHub entfernt Einträge, die sieben Tage niemand liest), zählt jede App einmal einen neuen.
+Streamlit zählt jeden Browser ohne Cookies als neuen Betrachter. Beide Weck-Workflows speichern deshalb je App die Cookies und den localStorage (`KEEP_ALIVE_STATE_DIR`) und teilen sie über den Actions-Cache (`viewer-state-…`); `merge-viewer-state.mjs` führt gleichzeitig laufende Workflows zusammen. So soll der Weck-Lauf je App als derselbe Betrachter erscheinen. Wird der Cache gelöscht (GitHub entfernt Einträge, die sieben Tage niemand liest), zählt jede App einmal einen neuen. Findet ein Lauf keinen gespeicherten Stand, warnt er auf der Seite des Laufs („Betrachter-Zustand fehlt“); fehlschlagen lässt ihn das nicht.
 
 Ein Fehlschlag legt ein Issue an (nur eines je Fehlerbild); es schließt sich, sobald ein Lauf wieder grün ist.
